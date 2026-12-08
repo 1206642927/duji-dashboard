@@ -3,131 +3,124 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>安徽淮北杜集经济开发区 · 重点项目专班智慧化管理平台</title>
-<link rel="stylesheet" href="css/main.css">
+<meta name="renderer" content="webkit">
+<meta name="force-rendering" content="webkit">
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+<title>安徽淮北杜集经济开发区 · 重点项目智慧化管理平台</title>
+<link rel="stylesheet" href="css/dashboard.css">
 </head>
 <body>
 <div id="viewport">
   <div id="stage">
-    <canvas id="particles"></canvas>
-    <div class="grid-bg"></div>
 
-    <!-- ================= 头部 ================= -->
+    <!-- 背景层 -->
+    <canvas id="stars"></canvas>
+    <div class="bg-fog"></div>
+    <div class="bg-grid"></div>
+    <div class="bg-frame"></div>
+
+    <!-- ============ 顶部 ============ -->
     <header class="hd">
       <div class="hd-left">
-        <div class="logo-ring">
+        <div class="logo">
           <svg viewBox="0 0 120 120">
-            <defs>
-              <path id="txtCircle" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"></path>
-            </defs>
-            <g class="ring-spin">
-              <circle cx="60" cy="60" r="56" fill="none" stroke="rgba(56,230,255,.45)" stroke-width="1" stroke-dasharray="9 7"></circle>
-              <text font-size="9.5" fill="#8ff4ff" letter-spacing="1.6">
-                <textPath xlink:href="#txtCircle" href="#txtCircle" startOffset="0">安徽淮北杜集经济开发区 · DUJI DEVELOPMENT ZONE ·</textPath>
+            <defs><path id="txtCircle" d="M60,60 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0"></path></defs>
+            <g class="spin-slow">
+              <circle cx="60" cy="60" r="57" fill="none" stroke="rgba(90,208,255,.40)" stroke-width="1" stroke-dasharray="10 8"></circle>
+              <text font-size="9" fill="#8ff0ff" letter-spacing="1.5">
+                <textPath href="#txtCircle" startOffset="0">DUJI ECONOMIC DEVELOPMENT ZONE · 安徽淮北杜集经济开发区 ·</textPath>
               </text>
             </g>
-            <g class="ring-spin-rev">
-              <circle cx="60" cy="60" r="34" fill="none" stroke="#38e6ff" stroke-width="1.6" stroke-dasharray="2 10" opacity=".85"></circle>
+            <g class="spin-rev">
+              <circle cx="60" cy="60" r="36" fill="none" stroke="#4fe3ff" stroke-width="1.4" stroke-dasharray="2 11" opacity=".9"></circle>
             </g>
-            <polygon points="60,30 84,44 84,74 60,88 36,74 36,44" fill="rgba(24,180,255,.10)" stroke="rgba(56,230,255,.75)" stroke-width="1.4"></polygon>
-            <circle cx="60" cy="60" r="4.5" fill="#18f5b0"></circle>
+            <polygon points="60,32 83,45 83,75 60,88 37,75 37,45" fill="rgba(30,150,255,.12)" stroke="rgba(90,220,255,.8)" stroke-width="1.3"></polygon>
+            <polygon points="60,44 72,51 72,69 60,76 48,69 48,51" fill="none" stroke="rgba(90,220,255,.45)" stroke-width="1"></polygon>
+            <circle cx="60" cy="60" r="3.6" fill="#2ef7bd"></circle>
           </svg>
         </div>
-        <div class="park-name" id="parkName">安徽淮北杜集经济开发区<small>DUJI ECONOMIC DEVELOPMENT ZONE</small></div>
+        <div class="park">
+          <div class="park-name" id="parkName">安徽淮北杜集经济开发区</div>
+          <div class="park-en">DUJI ECONOMIC DEVELOPMENT ZONE</div>
+        </div>
       </div>
 
       <div class="hd-title">
-        <h1 id="mainTitle">重点项目专班智慧化管理平台</h1>
+        <div class="title-band"></div>
+        <h1 id="mainTitle">安徽淮北杜集经济开发区 · 重点项目智慧化管理平台</h1>
         <div class="sub" id="subTitle"></div>
-        <div class="deco"></div>
       </div>
 
       <div class="hd-right">
-        <div class="clock" id="clock">00:00:00</div>
-        <div class="clock-date" id="clockDate"></div>
+        <div class="clock" id="clock">--:--:--</div>
+        <div class="clock-date" id="clockDate">—</div>
       </div>
     </header>
 
-    <!-- ================= 顶部 KPI ================= -->
+    <!-- ============ KPI ============ -->
     <div class="kpi-row" id="kpiRow"></div>
 
-    <!-- ================= 主体三栏 ================= -->
+    <!-- ============ 主体 ============ -->
     <main class="grid">
       <!-- 左栏 -->
       <section class="col col-left">
-        <div class="panel h130">
+        <div class="panel" style="flex:0 0 188px">
           <div class="panel-head"><i></i><h3>项目结构</h3><em>STRUCTURE</em></div>
           <div class="panel-body"><div class="rings" id="rings"></div></div>
         </div>
-
-        <div class="panel h206">
-          <div class="panel-head"><i></i><h3>手续办理进度</h3><em>APPROVAL PROGRESS</em></div>
+        <div class="panel flex1">
+          <div class="panel-head"><i></i><h3>手续办理进度</h3><em>APPROVAL</em></div>
           <div class="panel-body"><div class="bars" id="bars"></div></div>
         </div>
-
-        <div class="panel flex1">
-          <div class="panel-head"><i></i><h3>在办项目动态</h3><em>LIVE STATUS</em></div>
-          <div class="panel-body"><div class="card-wrap" id="cardWrap"></div></div>
+        <div class="panel" style="flex:0 0 200px">
+          <div class="panel-head"><i></i><h3>需协调解决问题</h3><em>ISSUES</em></div>
+          <div class="panel-body" style="padding:10px 12px"><div class="scroll-box" id="issues"><div class="scroll-inner" id="issuesInner"></div></div></div>
         </div>
       </section>
 
       <!-- 中栏 -->
       <section class="col col-center">
-        <div class="now-bar" id="nowBar">
-          <span class="nb-seq">01</span>
-          <span class="nb-name">—</span>
-          <span class="nb-item"><em>投资方</em><b>—</b></span>
-          <span class="nb-item"><em>联系人</em><b>—</b></span>
-          <span class="nb-item"><em>手续</em><b>—</b></span>
-          <span class="nb-st">已投产</span>
+        <div class="now-bar" id="nowBar"></div>
+
+        <div class="panel photo-panel">
+          <div class="panel-head"><i></i><h3>项目现场实景</h3>
+            <span class="ph-tools"><b id="phIdx">1 / 1</b></span>
+          </div>
+          <div class="panel-body photo-body">
+            <div class="photo-duo" id="photoDuo"></div>
+          </div>
         </div>
 
-        <div class="panel map-panel">
-          <div class="map-head"><i></i><h3>园区土地利用现状图</h3><em>安徽淮北杜集经济开发区 · 园区规划范围</em></div>
-          <div class="map-frame">
-            <img id="mapImg" src="images/land-use-map.png" alt="土地利用现状图">
-            <div class="map-scan"></div>
-            <div class="map-legend">
-              <span><i style="background:#2cd68a"></i>已批已供地块</span>
-              <span><i style="background:#ffd860"></i>道路</span>
-              <span><i style="background:#9678ff"></i>其他用地</span>
-              <span><i style="background:#3ac8ff"></i>水域</span>
-              <span><i style="background:#ff4c5e"></i>园区规划范围</span>
-            </div>
-          </div>
+        <div class="panel node-panel">
+          <div class="panel-head"><i></i><h3>在办节点 · 本周推进</h3><em>NODE STATUS</em></div>
+          <div class="panel-body node-body" id="nodeBody"></div>
         </div>
       </section>
 
       <!-- 右栏 -->
       <section class="col col-right">
-        <div class="panel h332">
-          <div class="panel-head"><i></i><h3>专班项目名录</h3><em>PROJECT LIST</em></div>
-          <div class="panel-body" style="padding:2px 6px;"><div class="list" id="list"><div class="list-inner" id="listInner"></div></div></div>
+        <div class="panel" style="flex:0 0 350px">
+          <div class="panel-head"><i></i><h3>重点项目清单</h3><em>KEY PROJECTS</em></div>
+          <div class="panel-body" style="padding:6px 8px"><div class="scroll-box" id="listBox"><div class="list-inner" id="listInner"></div></div></div>
         </div>
-
         <div class="panel flex1">
           <div class="panel-head"><i></i><h3>节点推进时间轴</h3><em>TIMELINE</em></div>
-          <div class="panel-body" style="padding:8px 12px;"><div class="tl" id="tl"><div class="tl-inner" id="tlInner"></div></div></div>
-        </div>
-
-        <div class="panel h224">
-          <div class="panel-head"><i></i><h3>需协调解决问题</h3><em>ISSUES</em></div>
-          <div class="panel-body" style="padding:8px 10px;overflow:hidden;"><div class="issues" id="issues"></div></div>
+          <div class="panel-body" style="padding:8px 12px"><div class="scroll-box" id="tlBox"><div class="scroll-inner" id="tlInner"></div></div></div>
         </div>
       </section>
     </main>
 
-    <!-- ================= 底部 ================= -->
+    <!-- ============ 底部 ============ -->
     <footer class="ft">
-      <div class="badge"><i></i>专班调度动态</div>
+      <div class="ft-badge"><i></i>项目调度动态</div>
       <div class="marquee"><div class="marquee-inner" id="marqueeInner"></div></div>
     </footer>
-    <div class="stamp" id="stamp"></div>
+    <div class="conn" id="conn" title="数据连接状态"></div>
   </div>
 </div>
 
-<script src="js/data.js"></script>
+<script src="js/compat.js"></script>
 <script src="js/particles.js"></script>
-<script src="js/main.js"></script>
+<script src="js/dashboard.js"></script>
 </body>
 </html>
