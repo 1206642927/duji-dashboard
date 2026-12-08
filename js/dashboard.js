@@ -421,7 +421,7 @@
         '</div>'));
     });
     tl.style.transform = 'translateY(0)';
-    SCROLLERS.forEach(function (s) { if (s.innerSel === '#tlInner') { s.top = 0; s.hold = 300; } });
+    SCROLLERS.forEach(function (s) { if (s.innerSel === '#tlInner') { s.top = 0; s.hold = 90; } });
 
     if (manual) {
       if (timer) clearInterval(timer);
@@ -444,7 +444,7 @@
   var SCROLLERS = [];
   function autoScroll(wrapSel, innerSel, speed) {
     if (SCROLLERS.some(function (s) { return s.wrapSel === wrapSel; })) return;
-    SCROLLERS.push({ wrapSel: wrapSel, innerSel: innerSel, speed: speed, top: 0, hold: 320 });
+    SCROLLERS.push({ wrapSel: wrapSel, innerSel: innerSel, speed: speed, top: 0, hold: 100 });
     if (SCROLLERS.length > 1) return;
     (function loop() {
       requestAnimationFrame(loop);
@@ -460,8 +460,8 @@
       });
     })();
   }
-  autoScroll('#tlBox', '#tlInner', 0.30);
-  autoScroll('#issues', '#issuesInner', 0.24);
+  autoScroll('#tlBox', '#tlInner', 0.90);
+  autoScroll('#issues', '#issuesInner', 0.36);
 
   /* ---------------- 数据加载 / 热更新 ---------------- */
   function setConn(ok) {
