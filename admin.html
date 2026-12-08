@@ -3,104 +3,362 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>管理端 · 重点项目专班智慧化管理平台</title>
-<style>
-:root{--cyan:#38e6ff;--blue:#2b8cff;--green:#18f5b0;--amber:#ffc42e;--red:#ff5c7a;--txt:#d6ecff;--dim:#8fb6d8;--line:rgba(74,190,255,.25);}
-*{box-sizing:border-box;margin:0;padding:0;}
-body{font-family:"微软雅黑","Microsoft YaHei",sans-serif;background:#050c18;color:var(--txt);font-size:13.5px;}
-a{color:var(--cyan);}
-.hd{display:flex;align-items:center;gap:14px;padding:12px 20px;background:linear-gradient(90deg,rgba(20,80,150,.55),rgba(6,22,44,.4));border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;}
-.hd h1{font-size:18px;letter-spacing:2px;font-weight:600;}
-.hd .sp{flex:1;}
-button{font-family:inherit;font-size:13px;padding:6px 14px;border:1px solid var(--line);background:rgba(20,60,110,.6);color:#d8eeff;cursor:pointer;border-radius:2px;letter-spacing:1px;}
-button:hover{background:rgba(40,110,190,.7);border-color:var(--cyan);}
-button.primary{background:linear-gradient(180deg,#1f7fd6,#14528f);border-color:#48b6ff;color:#fff;}
-button.danger{border-color:rgba(255,92,122,.5);color:#ff9db1;}
-button.mini{padding:2px 8px;font-size:12px;}
-.wrap{display:grid;grid-template-columns:300px 1fr;gap:16px;padding:16px 20px 60px;}
-.panel{background:linear-gradient(180deg,rgba(13,46,88,.5),rgba(6,20,42,.35));border:1px solid var(--line);}
-.panel h3{font-size:14px;padding:9px 12px;background:linear-gradient(90deg,rgba(43,140,255,.28),transparent);border-bottom:1px solid rgba(74,190,255,.18);letter-spacing:2px;font-weight:600;}
-.panel .bd{padding:12px;}
-.plist{max-height:calc(100vh - 200px);overflow:auto;}
-.pitem{display:flex;align-items:center;gap:8px;padding:7px 10px;border-bottom:1px solid rgba(74,190,255,.1);cursor:pointer;}
-.pitem:hover{background:rgba(43,140,255,.14);}
-.pitem.on{background:linear-gradient(90deg,rgba(56,230,255,.22),transparent);box-shadow:inset 2px 0 0 var(--cyan);}
-.pitem .no{font-family:Bahnschrift,sans-serif;color:#6fb0dd;width:20px;}
-.pitem .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-.pitem .dot{width:8px;height:8px;border-radius:50%;background:var(--green);}
-fieldset{border:1px solid rgba(74,190,255,.2);padding:12px;margin-bottom:14px;}
-legend{font-size:13px;color:#8ff4ff;padding:0 8px;letter-spacing:2px;}
-label{display:block;font-size:12px;color:var(--dim);margin-bottom:4px;letter-spacing:.5px;}
-input,select,textarea{width:100%;font-family:inherit;font-size:13px;color:#e6f4ff;background:rgba(8,24,46,.85);border:1px solid rgba(74,190,255,.28);padding:6px 9px;border-radius:2px;}
-input:focus,textarea:focus,select:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 8px rgba(56,230,255,.35);}
-textarea{resize:vertical;line-height:1.55;}
-.row{display:grid;gap:12px;margin-bottom:12px;}
-.r2{grid-template-columns:1fr 1fr;}
-.r3{grid-template-columns:1fr 1fr 1fr;}
-.r4{grid-template-columns:repeat(4,1fr);}
-.node{border:1px solid rgba(74,190,255,.18);padding:10px;margin-bottom:10px;background:rgba(9,28,52,.5);}
-.node .nh{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
-.node .nh b{font-size:13.5px;color:#cfeaff;}
-.node .nh .sp{flex:1;}
-.chk{display:flex;align-items:center;gap:6px;font-size:12.5px;color:#bcdcf5;}
-.chk input{width:auto;}
-.map-pick{position:relative;width:100%;height:420px;background:#04101f center/contain no-repeat;border:1px solid var(--line);cursor:crosshair;overflow:hidden;}
-.map-pick .mk{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:rgba(56,230,255,.85);border:2px solid #fff;box-shadow:0 0 12px #38e6ff;}
-.map-pick .mk.other{width:9px;height:9px;margin:-4.5px 0 0 -4.5px;background:rgba(160,200,240,.6);border:1px solid #8fb6d8;box-shadow:none;}
-.photos{display:flex;gap:8px;flex-wrap:wrap;}
-.photo{position:relative;width:150px;height:100px;border:1px solid var(--line);overflow:hidden;}
-.photo img{width:100%;height:100%;object-fit:cover;}
-.photo button{position:absolute;right:2px;top:2px;padding:0 6px;font-size:12px;background:rgba(0,0,0,.6);border-color:rgba(255,92,122,.6);color:#ff9db1;}
-.tip{font-size:12px;color:#7fa6c8;line-height:1.7;}
-.toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:rgba(8,40,76,.95);border:1px solid var(--cyan);
-  padding:10px 22px;font-size:13.5px;color:#e8f8ff;box-shadow:0 0 24px rgba(56,230,255,.35);z-index:99;display:none;}
-.lock{position:fixed;inset:0;background:#050c18;display:flex;align-items:center;justify-content:center;z-index:200;}
-.lock .box{width:340px;padding:26px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(13,46,88,.7),rgba(6,20,42,.6));text-align:center;}
-.lock h2{font-size:17px;letter-spacing:3px;margin-bottom:18px;color:#bfe4ff;}
-.flex{display:flex;align-items:center;gap:10px;}
-hr{border:0;border-top:1px solid rgba(74,190,255,.15);margin:14px 0;}
-</style>
+<meta name="renderer" content="webkit">
+<meta name="force-rendering" content="webkit">
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+<title>管理后台 · 重点项目智慧化管理平台</title>
+<link rel="stylesheet" href="css/admin.css">
 </head>
 <body>
 
-<div class="lock" id="lock">
-  <div class="box">
-    <h2>管理端 · 口令验证</h2>
-    <input type="password" id="pwd" placeholder="请输入操作口令" style="margin-bottom:12px;">
-    <button class="primary" style="width:100%;" onclick="cbUnlock()">进入管理端</button>
-    <p class="tip" style="margin-top:12px;">默认口令 <b>duji2026</b>，可在进入后修改。<br>提示：本口令仅用于防止误操作。</p>
+<!-- ================= 登录 ================= -->
+<div class="login-wrap" id="loginWrap">
+  <div class="login-bg"></div>
+  <div class="login-card">
+    <div class="lg-logo">
+      <svg viewBox="0 0 120 120" width="64" height="64">
+        <circle cx="60" cy="60" r="54" fill="none" stroke="rgba(90,208,255,.5)" stroke-width="1" stroke-dasharray="8 8"></circle>
+        <polygon points="60,32 83,45 83,75 60,88 37,75 37,45" fill="rgba(30,150,255,.14)" stroke="rgba(90,220,255,.85)" stroke-width="1.4"></polygon>
+        <circle cx="60" cy="60" r="4" fill="#2ef7bd"></circle>
+      </svg>
+    </div>
+    <h1>重点项目智慧化管理平台</h1>
+    <p class="sub">安徽淮北杜集经济开发区 · 管理后台</p>
+
+    <div class="login-tabs">
+      <b data-t="local" class="on">本地服务</b>
+      <b data-t="cloud">GitHub 云端</b>
+    </div>
+
+    <form id="loginForm">
+      <label>账号<input type="text" id="loginUser" autocomplete="username" placeholder="请输入超级管理员账号" value="djjkq-admin"></label>
+      <label>密码<input type="password" id="loginPwd" autocomplete="current-password" placeholder="请输入密码"></label>
+      <div class="err" id="loginErr"></div>
+      <button type="submit" class="btn primary block" id="loginBtn">登 录</button>
+    </form>
+
+    <form id="cloudForm" hidden>
+      <p class="cloud-tip">不连本机服务，直接读写 GitHub 仓库里的 data.json（任何能上网的电脑都能用）。</p>
+      <div class="cloud-grid">
+        <label>GitHub 用户名 / 组织<input id="clOwner" placeholder="例如 zhangsan"></label>
+        <label>仓库名<input id="clRepo" placeholder="例如 duji-kanban-data"></label>
+        <label>分支<input id="clBranch" value="main"></label>
+        <label>文件路径<input id="clPath" value="data.json"></label>
+      </div>
+      <label>访问令牌 Token（需 Contents: Read and write）<input type="password" id="clToken" placeholder="github_pat_... 或 ghp_..."></label>
+      <div class="err" id="cloudErr"></div>
+      <button type="submit" class="btn primary block" id="cloudBtn">连接云端仓库</button>
+      <p class="tip">Token 只保存在本机浏览器。没有 Token 时只能读取公开仓库，无法保存。</p>
+    </form>
+
+    <p class="tip">超级管理员账号 <b>djjkq-admin</b>，初始密码 <b>duji2026</b>，登录后请立即修改。</p>
   </div>
 </div>
 
-<div class="hd">
-  <h1>重点项目专班智慧化管理平台 · 管理端</h1>
-  <div class="sp"></div>
-  <button onclick="cbPreview()">预览大屏</button>
-  <button onclick="cbExport('json')">导出 data.json</button>
-  <button onclick="cbExport('js')">导出 data.js</button>
-  <button onclick="cbImport()">导入数据</button>
-  <button class="primary" onclick="cbSaveLocal()">保存到本机</button>
-  <button onclick="cbPublishPanel()">发布到代码托管平台</button>
+<!-- ================= 主界面 ================= -->
+<div class="app" id="app" hidden>
+  <aside class="side">
+    <div class="brand">
+      <svg viewBox="0 0 120 120" width="34" height="34">
+        <polygon points="60,32 83,45 83,75 60,88 37,75 37,45" fill="rgba(30,150,255,.15)" stroke="rgba(90,220,255,.85)" stroke-width="2"></polygon>
+        <circle cx="60" cy="60" r="5" fill="#2ef7bd"></circle>
+      </svg>
+      <div><b>杜集项目看板</b><span>管理后台</span></div>
+    </div>
+    <nav>
+      <a data-view="projects" class="on"><i>▤</i>项目管理<em id="navCount"></em></a>
+      <a data-view="settings"><i>◈</i>大屏设置</a>
+      <a data-view="cloud"><i>☁</i>云端同步</a>
+      <a data-view="import"><i>⇪</i>Excel 导入</a>
+      <a data-view="backup"><i>⟲</i>备份恢复</a>
+      <a data-view="account"><i>☺</i>账号管理</a>
+    </nav>
+    <div class="side-foot">
+      <a id="openScreen" href="/" target="_blank">▣ 打开大屏预览</a>
+      <div class="ver">v2.0 · 本地部署版</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="tb-title" id="tbTitle">项目管理</div>
+      <div class="tb-state" id="tbState">已发布</div>
+      <div class="tb-right">
+        <span class="who" id="whoami">—</span>
+        <button class="btn" id="btnSaveTop">保存并发布</button>
+        <button class="btn ghost" id="btnLogout">退出</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <!-- ---------- 项目管理 ---------- -->
+      <section class="view" id="view-projects">
+        <div class="toolbar">
+          <button class="btn primary" id="btnAddProject">＋ 新增项目</button>
+          <button class="btn" id="btnAddFromTpl">＋ 从模板新增</button>
+          <span class="grow"></span>
+          <span class="hint">点击项目卡片右侧「编辑」修改信息、手续节点与现场照片；上下箭头调整大屏显示顺序。</span>
+        </div>
+        <div class="proj-list" id="projList"></div>
+      </section>
+
+      <!-- ---------- 大屏设置 ---------- -->
+      <section class="view" id="view-settings" hidden>
+        <div class="cards">
+          <div class="card">
+            <h3>标题与文案</h3>
+            <div class="field"><label>园区名称</label><input id="setParkName"></div>
+            <div class="field"><label>大屏主标题</label><input id="setTitle"></div>
+            <div class="field"><label>副标题</label><input id="setSubtitle"></div>
+            <div class="field"><label>数据来源说明</label><input id="setDataSource"></div>
+            <div class="field"><label>数据更新日期</label><input id="setUpdateTime" placeholder="2026-12-07"></div>
+            <div class="field"><label>底部滚动公告（每行一条）</label><textarea id="setNotice" rows="3"></textarea></div>
+          </div>
+
+          <div class="card">
+            <h3>轮播与照片</h3>
+            <div class="field"><label>切换间隔（秒）<b id="lbCycle">25</b></label>
+              <input type="range" id="setCycle" min="3" max="60" step="1" value="25"></div>
+            <div class="field"><label>现场照片张数（中间展示）<b id="lbPhoto">2</b></label>
+              <input type="range" id="setPhoto" min="1" max="4" step="1" value="2"></div>
+            <div class="field switch"><label>自动轮播</label><input type="checkbox" id="setRotate" checked></div>
+            <div class="field switch"><label>显示副标题</label><input type="checkbox" id="setShowSub" checked></div>
+            <div class="field switch"><label>显示北京时间</label><input type="checkbox" id="setShowClock" checked></div>
+            <div class="field switch"><label>照片扫描光效</label><input type="checkbox" id="setScan" checked></div>
+            <div class="field"><label>上传照片处理方式</label>
+              <select id="setPhotoMode">
+                <option value="crop">智能裁切 4:3（推荐：手机竖拍也能满屏不变形）</option>
+                <option value="fit">完整保留（只压缩，不裁切）</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>背景粒子</h3>
+            <div class="field"><label>粒子数量 <b id="lbCount">110</b></label>
+              <input type="range" id="setPCount" min="0" max="360" step="10" value="110"></div>
+            <div class="field"><label>粒子速度 <b id="lbSpeed">1.0</b> 倍</label>
+              <input type="range" id="setPSpeed" min="0" max="30" step="1" value="10"></div>
+            <div class="field switch"><label>星链连线</label><input type="checkbox" id="setPLink" checked></div>
+            <div class="field switch"><label>柔光晕</label><input type="checkbox" id="setPGlow" checked></div>
+            <div class="field switch"><label>流星</label><input type="checkbox" id="setPMeteor" checked></div>
+            <div class="field"><label>强调色</label>
+              <div class="swatches" id="swatches">
+                <i data-c="#4fe3ff" style="background:#4fe3ff" class="on"></i>
+                <i data-c="#63b3ff" style="background:#63b3ff"></i>
+                <i data-c="#7bffd9" style="background:#7bffd9"></i>
+                <i data-c="#ffcf5c" style="background:#ffcf5c"></i>
+                <i data-c="#c9a4ff" style="background:#c9a4ff"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+          <div class="card">
+            <h3>信息脱敏</h3>
+            <div class="field switch"><label>企业联系人打码（默认开启：孙生 → 孙*、182****1506）</label><input type="checkbox" id="setMaskCompany" checked></div>
+            <div class="field switch"><label>政府负责人打码（默认关闭：杨欢 18656101131 完整显示）</label><input type="checkbox" id="setMaskStaff"></div>
+            <p class="hint">只影响大屏显示。企业方默认只露一部分，体现保护；政府方默认完整显示，体现责任到人。两个开关都可以随时改。</p>
+          </div>
+
+          <div class="card">
+            <h3>手续办理进度条</h3>
+            <div class="field switch"><label>手动指定百分比（关闭则按所有项目的节点办结比例自动算）</label><input type="checkbox" id="setStepsManual"></div>
+            <div class="steps-editor" id="stepsEditor"></div>
+            <p class="hint">自动统计举例：10 个项目里有 7 个签了投资协议 → 该环节显示 70%。勾上手动后按你填的百分比显示。</p>
+          </div>
+
+        </div>
+        <div class="toolbar bottom">
+          <span class="hint">改完点右上角「保存并发布」，一楼大屏 6 秒内自动生效，无需刷新。</span>
+          <span class="grow"></span>
+          <button class="btn primary" id="btnSaveSettings">保存并发布</button>
+        </div>
+      </section>
+
+      <!-- ---------- 云端同步 ---------- -->
+      <section class="view" id="view-cloud" hidden>
+        <div class="card" id="cloudLocalCard">
+          <h3>GitHub 远程同步（大屏自动跟随云端）</h3>
+          <p class="muted">把 data.json 放到 GitHub 仓库里：后台保存时会自动推送上去；大屏服务每 <b id="rmSecTxt">60</b> 秒检查一次仓库，有变化就自动更新。这样在单位、在家、在手机上都能改。</p>
+          <div class="grid2">
+            <div class="field"><label>GitHub 用户名 / 组织</label><input id="rmOwner" placeholder="zhangsan"></div>
+            <div class="field"><label>仓库名</label><input id="rmRepo" placeholder="duji-kanban-data"></div>
+            <div class="field"><label>分支</label><input id="rmBranch" value="main"></div>
+            <div class="field"><label>文件路径</label><input id="rmPath" value="data.json"></div>
+            <div class="field"><label>数据源方式</label>
+              <select id="rmProvider">
+                <option value="api">GitHub API（私有仓库也行，需 Token）</option>
+                <option value="raw">raw.githubusercontent.com（公开仓库）</option>
+                <option value="jsdelivr">jsDelivr 镜像（公开仓库，国内较快）</option>
+              </select>
+            </div>
+            <div class="field"><label>检查间隔（秒）</label><input id="rmPullSec" type="number" min="15" max="3600" value="60"></div>
+          </div>
+          <div class="field"><label>访问令牌 Token（保存在本机 config.json，不会传给浏览器以外的任何地方）</label>
+            <input type="password" id="rmToken" placeholder="留空表示不修改；github_pat_... / ghp_..."></div>
+          <div class="field switch"><label>启用云端同步（大屏自动跟随 GitHub）</label><input type="checkbox" id="rmEnabled"></div>
+          <div class="field switch"><label>后台保存后自动推送到 GitHub</label><input type="checkbox" id="rmAutoPush" checked></div>
+          <div class="toolbar">
+            <button class="btn" id="btnRmTest">测试连接</button>
+            <button class="btn primary" id="btnRmSave">保存设置并立即同步</button>
+            <button class="btn" id="btnRmPull">立即从云端拉取</button>
+            <button class="btn" id="btnRmPush">立即推送本地数据</button>
+          </div>
+          <div class="sync-status" id="rmStatus">—</div>
+          <p class="muted" style="margin-top:14px">Token 权限：GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens，仓库选择该仓库，权限勾选 <b>Contents: Read and write</b>。</p>
+        </div>
+
+        <div class="card" id="cloudCloudCard" hidden>
+          <h3>当前：GitHub 云端直连模式</h3>
+          <p class="muted">后台正在直接读写仓库文件，保存即发布。大屏所在电脑上的服务会按「云端同步」里的间隔自动拉取最新数据。</p>
+          <div class="sync-status" id="cloudInfo">—</div>
+          <div class="toolbar">
+            <button class="btn" id="btnCloudReload">重新从云端加载</button>
+            <button class="btn" id="btnCloudSwitch">切换到本地服务模式</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- Excel 导入 ---------- -->
+      <section class="view" id="view-import" hidden>
+        <div class="card">
+          <h3>上传每周推进清单（.xls / .xlsx）</h3>
+          <p class="muted">每个 Sheet 识别为一个项目；表头按「工作目标 / 计划完成日期 / 是否完成 / 进展情况 / 下周推进计划 / 提示函 / 责任单位 / 负责人 / 办理程序」自动匹配。上传后先预览，确认无误再写入平台。</p>
+          <div class="drop" id="drop">
+            <span>⇪</span>
+            <b>把 Excel 拖到这里，或点击选择文件</b>
+            <em>支持 .xls / .xlsx，可同时选择多个文件</em>
+            <input type="file" id="fileInput" accept=".xls,.xlsx" multiple hidden>
+          </div>
+          <div class="import-opts">
+            <label class="radio"><input type="radio" name="impMode" value="merge" checked> 按项目名称合并（推荐：保留已上传的照片与手工修改）</label>
+            <label class="radio"><input type="radio" name="impMode" value="replace"> 全部替换（清空现有项目后导入）</label>
+            <label class="radio"><input type="radio" name="impMode" value="append"> 全部追加（同名项目会变成两条）</label>
+          </div>
+        </div>
+        <div class="card" id="previewCard" hidden>
+          <h3>解析预览 <span class="count" id="previewCount"></span></h3>
+          <div class="table-wrap"><table class="tbl" id="previewTable"></table></div>
+          <div class="toolbar bottom">
+            <span class="hint" id="impMsg"></span>
+            <span class="grow"></span>
+            <button class="btn" id="btnImpCancel">取消</button>
+            <button class="btn primary" id="btnImpApply">确认导入并发布</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- 备份恢复 ---------- -->
+      <section class="view" id="view-backup" hidden>
+        <div class="card">
+          <h3>自动备份</h3>
+          <p class="muted">每次在平台保存数据时，系统会自动把上一版存入 <code>data/backups/</code>，保留最近 120 份。选一份即可回滚。</p>
+          <div class="table-wrap"><table class="tbl" id="backupTable"></table></div>
+        </div>
+      </section>
+
+      <!-- ---------- 账号管理 ---------- -->
+      <section class="view" id="view-account" hidden>
+        <div class="cards">
+          <div class="card">
+            <h3>我的账号</h3>
+            <div class="who-box" id="myInfo">—</div>
+            <div class="field"><label>原密码</label><input type="password" id="pwdOld"></div>
+            <div class="field"><label>新密码（至少 6 位）</label><input type="password" id="pwdNew"></div>
+            <div class="field"><label>确认新密码</label><input type="password" id="pwdNew2"></div>
+            <button class="btn primary" id="btnPwd">保存新密码</button>
+          </div>
+
+          <div class="card" id="accountManageCard">
+            <h3>管理员账号 <span class="count" id="userCount"></span></h3>
+            <p class="muted">超级管理员可以新增、停用、删除管理员账号，并重置他们的密码；普通管理员只能看到自己的信息。管理员的所有改动都会记录登录时间与最后修改时间。</p>
+            <div class="table-wrap"><table class="tbl" id="userTable"></table></div>
+            <div class="field row" style="margin-top:14px">
+              <input id="newUserName" placeholder="账号（字母/数字）">
+              <input id="newUserReal" placeholder="姓名 / 部门">
+              <input id="newUserPwd" placeholder="初始密码（≥6位）" type="password">
+              <button class="btn primary" id="btnAddUser">新增管理员</button>
+            </div>
+            <p class="hint">新建账号默认是普通管理员（只能维护数据，不能管账号）；首次登录会要求修改密码。</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
 </div>
 
-<div class="wrap">
-  <div class="panel">
-    <h3>项目列表</h3>
-    <div class="plist" id="plist"></div>
-    <div class="bd flex">
-      <button class="mini" onclick="cbAddProject()">＋ 新增项目</button>
-      <button class="mini" onclick="cbMove(-1)">上移</button>
-      <button class="mini" onclick="cbMove(1)">下移</button>
-      <button class="mini danger" onclick="cbDelProject()">删除</button>
+<!-- ================= 项目编辑抽屉 ================= -->
+<div class="drawer-mask" id="drawerMask" hidden></div>
+<aside class="drawer" id="drawer" hidden>
+  <div class="drawer-head">
+    <b id="dTitle">编辑项目</b>
+    <span class="grow"></span>
+    <button class="btn ghost sm" id="dClose">关闭</button>
+    <button class="btn primary sm" id="dSave">保存</button>
+  </div>
+  <div class="drawer-body">
+    <h4>基础信息</h4>
+    <div class="grid2">
+      <div class="field"><label>项目全称</label><input id="dName"></div>
+      <div class="field"><label>简称（大屏短标签）</label><input id="dShort"></div>
+      <div class="field"><label>产业标签</label><input id="dTag" placeholder="如：锂离子电池"></div>
+      <div class="field"><label>投资方</label><input id="dInvestor"></div>
+      <div class="field"><label>在淮注册公司</label><input id="dCompany"></div>
+      <div class="field"><label>联系人</label><input id="dContact"></div>
+      <div class="field"><label>联系电话</label><input id="dPhone"></div>
+      <div class="field"><label>台账日期</label><input id="dDate" placeholder="2026-12-07"></div>
+      <div class="field"><label>牵头部门</label>
+        <select id="dDept">
+          <option value="">未指定</option>
+          <option>投资促进部</option>
+          <option>经济发展部</option>
+          <option>财务管理部</option>
+          <option>资源规划建设部</option>
+          <option>应急环保部</option>
+          <option>党群工作部</option>
+        </select>
+      </div>
+      <div class="field"><label>状态（留空自动判定）</label>
+        <select id="dStatus">
+          <option value="">自动判定</option>
+          <option>已入规</option><option>已投产</option><option>建设中</option>
+          <option>即将开工</option><option>前期手续</option><option>已签约</option><option>跟踪中</option>
+        </select>
+      </div>
+    </div>
+
+    <h4>现场照片 <small>大屏中间展示；建议 2 张横图，自动压缩</small></h4>
+    <div class="photos" id="dPhotos"></div>
+    <div class="photo-add">
+      <button class="btn sm" id="dPickPhoto">＋ 上传照片</button>
+      <input type="file" id="dPhotoInput" accept="image/*" multiple hidden>
+      <span class="hint">支持 jpg/png，单张 ≤ 24MB，自动压缩到 1600px 宽</span>
+    </div>
+
+    <h4>手续节点 <small>大屏时间轴按此顺序展示</small></h4>
+    <div class="table-wrap nodes">
+      <table class="tbl node-tbl">
+        <thead><tr>
+          <th style="width:34px">序</th><th style="width:150px">节点名称</th><th style="width:110px">计划完成</th>
+          <th style="width:64px">办结</th><th>进展情况</th><th>下周计划</th><th>需协调问题</th>
+          <th style="width:110px">责任单位</th><th style="width:120px">部门负责人</th><th style="width:130px">具体负责人</th>
+          <th style="width:96px">操作</th>
+        </tr></thead>
+        <tbody id="dNodes"></tbody>
+      </table>
+    </div>
+    <div class="toolbar">
+      <button class="btn sm" id="dAddNode">＋ 添加节点</button>
+      <span class="hint">「需协调问题」填了内容，会自动出现在大屏左下角问题栏。</span>
     </div>
   </div>
-
-  <div id="editor"></div>
-</div>
+</aside>
 
 <div class="toast" id="toast"></div>
 
-<script src="js/data.js"></script>
+<script src="js/compat.js"></script>
+<script src="vendor/xlsx.full.min.js"></script>
+<script src="js/excel.js"></script>
 <script src="js/admin.js"></script>
 </body>
 </html>
